@@ -24,10 +24,27 @@
 - [Web Scraping Dynamic Sites by Locating AJAX Calls](#web-scraping-dynamic-sites-by-locating-ajax-calls)
   - [Data Embedded In the Same Page](#data-embedded-in-the-same-page)
   - [Data In Other Pages](#data-in-other-pages)
+- [What is a dynamic website?](#what-is-a-dynamic-website)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 Web scraping most of the websites may be comparatively easy. This topic is already covered at length in [this tutorial](https://github.com/oxylabs/Python-Web-Scraping-Tutorial). There are many sites, however, which can not be scraped using the same method. The reason is that these sites load the content dynamically using JavaScript.
 
 This technique is also known as AJAX (Asynchronous JavaScript and XML). Historically, this standard was included creating an `XMLHttpRequest` object to retrieve XML from a web server without reloading the whole page. These days, this object is rarely used directly. Usually, a wrapper like jQuery is used to retrieve content such as JSON, partial HTML, or even images.
+
+## What is a dynamic website?
+
+A dynamic website sends a near-empty HTML shell and fills it in the browser, usually from AJAX
+calls made after the page loads. Beautiful Soup parses the HTML it is given, so on a page like that
+it parses the shell — the selectors are right and the data is simply not there yet.
+
+There are two ways out, and this guide covers both: drive a real browser with Selenium so the page
+renders before you parse it, or find the AJAX call the page itself makes and request that endpoint
+directly. The second is faster and more fragile; knowing which one a page needs is most of the
+skill.
 
 ## Revisiting BeautifulSoup and Requests
 
@@ -375,3 +392,63 @@ for item in book_titles:
 ```
 
 The complete code is included in [librivox.py](code/librivox.py) file.
+
+## Practical use cases
+
+| Use case | Which approach fits |
+| --- | --- |
+| Single-page applications | Selenium, or a rendering API |
+| Infinite-scroll listings | The underlying AJAX endpoint, paged |
+| Data embedded in a script tag | Parse the page — no browser needed |
+| Dashboards behind a login | Selenium, driving the real session |
+| High-volume collection | The AJAX endpoint, for speed |
+| Pages that change layout often | Selenium, which follows the rendered result |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=Scraping-Dynamic-JavaScript-Ajax-Websites-With-BeautifulSoup&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Can Beautiful Soup render JavaScript?
+
+No. It parses markup it is handed. Anything the browser draws afterwards has to be rendered first,
+by Selenium or server-side.
+
+### How do I tell whether a page is dynamic?
+
+Disable JavaScript, or view the raw source. If the values you want are missing there but visible on
+screen, the page is dynamic — the guide walks through this check.
+
+### Should I use Selenium or call the AJAX endpoint?
+
+The endpoint when you can find it: it is far faster and returns JSON. Selenium when the call is
+obscured, needs a session, or the page assembles the data from several requests.
+
+### Is headless slower or faster?
+
+Faster, and lighter on memory, because nothing is painted. The section on headless mode covers the
+switch.
+
+### Why does my scraper work locally and fail on a server?
+
+Usually the driver or the browser binary, not your code — and sometimes the server's IP, which gets
+challenged where your own did not.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=Scraping-Dynamic-JavaScript-Ajax-Websites-With-BeautifulSoup&groupid=877)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=Scraping-Dynamic-JavaScript-Ajax-Websites-With-BeautifulSoup&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=Scraping-Dynamic-JavaScript-Ajax-Websites-With-BeautifulSoup&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=Scraping-Dynamic-JavaScript-Ajax-Websites-With-BeautifulSoup&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=Scraping-Dynamic-JavaScript-Ajax-Websites-With-BeautifulSoup&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=Scraping-Dynamic-JavaScript-Ajax-Websites-With-BeautifulSoup&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
